@@ -72,5 +72,3 @@ const LOWONGAN_DATA = [
     postedAt: '2025-06-22T09:00:00.000Z'
   }
 ];
-
-const BIDANG_LIST = ['Teknologi', 'Bisnis', 'Kreatif', 'Teknik'];
