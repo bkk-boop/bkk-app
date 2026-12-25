@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BKKku — Bursa Kerja Khusus</title>
+  <meta name="description" content="BKKku: temukan lowongan kerja terbaru dan kirim lamaran Anda dengan mudah.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="#beranda" class="brand">BKK<span>ku</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#lowongan">Lowongan</a></li>
+        <li><a href="#lamaran">Lamaran</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="container">
+        <span class="hero-badge">Bursa Kerja Khusus</span>
+        <h1>Wujudkan karir impian Anda bersama <span>BKKku</span></h1>
+        <p>Platform penyaluran kerja yang menghubungkan pencari kerja dengan perusahaan terbaik di Indonesia.</p>
+        <div class="hero-actions">
+          <a href="#lowongan" class="btn btn-primary">Lihat Lowongan</a>
+          <a href="#lamaran" class="btn btn-outline">Kirim Lamaran</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong id="statLowongan">0</strong><span>Lowongan Aktif</span></div>
+          <div class="stat"><strong id="statPerusahaan">0</strong><span>Perusahaan Mitra</span></div>
+          <div class="stat"><strong id="statLamaran">0</strong><span>Lamaran Masuk</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="lowongan">
+      <div class="container">
+        <div class="section-head">
+          <h2>Lowongan Terbaru</h2>
+          <p>Temukan posisi yang paling cocok untuk Anda.</p>
+        </div>
+        <div class="toolbar">
+          <input type="text" id="searchLowongan" placeholder="Cari judul, perusahaan, atau lokasi...">
+          <select id="filterBidang"></select>
+        </div>
+        <div class="lowongan-grid" id="lowonganGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="lamaran">
+      <div class="container">
+        <div class="section-head">
+          <h2>Kirim Lamaran</h2>
+          <p>Isi formulir di bawah dan pantau lamaran Anda.</p>
+        </div>
+        <div class="lamaran-wrap">
+          <div class="panel">
+            <h3>Formulir Lamaran</h3>
+            <form id="formLamaran">
+              <div class="form-group">
+                <label for="lamaranLowongan">Lowongan</label>
+                <select id="lamaranLowongan" required></select>
+              </div>
+              <div class="form-group">
+                <label for="lamaranNama">Nama Lengkap</label>
+                <input type="text" id="lamaranNama" placeholder="Nama Anda" required>
+              </div>
+              <div class="form-group">
+                <label for="lamaranEmail">Email</label>
+                <input type="email" id="lamaranEmail" placeholder="nama@email.com" required>
+              </div>
+              <div class="form-group">
+                <label for="lamaranTelepon">Nomor Telepon</label>
+                <input type="tel" id="lamaranTelepon" placeholder="08xxxxxxxxxx" required>
+              </div>
+              <div class="form-group">
+                <label for="lamaranPesan">Pesan / Catatan</label>
+                <textarea id="lamaranPesan" placeholder="Ceritakan singkat mengapa Anda cocok untuk posisi ini"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Kirim Lamaran</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3>Riwayat Lamaran Saya</h3>
+            <div id="riwayatLamaran"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tentang">
+      <div class="container">
+        <div class="section-head">
+          <h2>Tentang BKKku</h2>
+          <p>Kenapa menggunakan platform kami.</p>
+        </div>
+        <div class="about-grid">
+          <div class="card">
+            <h3>Kurasi Perusahaan</h3>
+            <p>Semua perusahaan mitra telah diverifikasi sehingga lowongan yang tampil berkualitas dan terpercaya.</p>
+          </div>
+          <div class="card">
+            <h3>Lamaran Transparan</h3>
+            <p>Pantau status lamaran Anda dengan mudah tanpa perlu bolak-balik menghubungi perusahaan.</p>
+          </div>
+          <div class="card">
+            <h3>Gratis Digunakan</h3>
+            <p>Pencari kerja dapat mengakses seluruh fitur tanpa biaya apa pun.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">&copy; <span id="year"></span> BKKku — Bursa Kerja Khusus. Built with HTML, CSS &amp; JavaScript.</div>
+  </footer>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Tutup">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
